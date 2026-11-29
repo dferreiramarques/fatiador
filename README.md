@@ -9,7 +9,7 @@ Inspirada no Slicer Studio de Toan Vu-Huu. Corre num único ficheiro `index.html
 - **Fonte:** carregar, arrastar ou colar uma imagem; enquadramento, brilho e contraste.
 - **Canvas:** 4:5, 1:1, 3:4, 2:3, 9:16, 16:9, 4:3, 3:2, A4 ou tamanho personalizado (até 4096 px por lado).
 - **Cor:** papel e tinta (duotone) ou cores da própria imagem; cross process e saturação.
-- **Fatias:** retângulos, Voronoi, Subdivisão, Tiras, Estilhaços ou Recortes (colagem com peças sobrepostas); colunas, linhas, irregularidade, rasgar as bordas, trocar origens, sombra de papel, zoom, desalinhamento, rotação das fatias exteriores, espelhar e inverter por probabilidade, semente, grelha visível.
+- **Fatias:** retângulos, Voronoi, Subdivisão, Tiras, Estilhaços ou Recortes (colagem com peças sobrepostas); colunas, linhas, irregularidade, desvanecer as bordas, trocar origens, sombra de papel, zoom, desalinhamento, rotação das fatias exteriores, espelhar e inverter por probabilidade, semente, grelha visível.
 - **Tratamento:** Original, Meio-tom, Bitmap (Bayer), Limiar, Linhas, ou Misturar (cada fatia sorteia o seu).
 - **Movimento:** deriva, balanço, pulsar do zoom, velocidade.
 - **Som:** ficheiro de áudio ou microfone, analisado em graves, médios, agudos e nível. Cada banda pode mexer na deriva, balanço, pulsar, zoom, desalinhamento ou rotação. Há também uma opção para baralhar as fatias na batida.

@@ -110,7 +110,7 @@ textarea{width:100%;min-height:200px;font:13px/1.4 ui-monospace,Menlo,monospace;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SIZES={'4:5':[1080,1350],'1:1':[1080,1080],'3:4':[1080,1440],'2:3':[1080,1620],'9:16':[1080,1920],'16:9':[1920,1080],'4:3':[1440,1080],'3:2':[1620,1080],'A4':[1240,1754]};
-const D={ratio:'4:5',cw:1920,ch:1080,colorMode:'duo',cross:0,sat:1,scale:1,ox:0,oy:0,bright:0,contrast:1.3,paper:'#f1eee7',ink:'#141414',mode:'rect',cols:3,rows:12,jitter:.7,seed:7,zoom:100,zoomVar:0,shift:0,rotOuter:0,flip:0,invert:0,angle:12,tear:0,scatter:0,shadow:0,gridShow:false,gridColor:'#141414',gridW:2,treat:'halftone',dot:12,pix:3,level:.5,lineW:12,drift:0,sway:0,pulse:0,speed:.6,aGain:1,aSmooth:.6,aBeat:false,aBeatThr:.6,a_drift:'none',m_drift:.5,a_sway:'mid',m_sway:.4,a_pulse:'bass',m_pulse:.6,a_zoom:'none',m_zoom:.3,a_shift:'none',m_shift:.4,a_rotOuter:'high',m_rotOuter:.3};
+const D={ratio:'4:5',cw:1920,ch:1080,colorMode:'duo',cross:0,sat:1,scale:1,ox:0,oy:0,bright:0,contrast:1.3,paper:'#f1eee7',ink:'#141414',mode:'rect',cols:3,rows:12,jitter:.7,seed:7,zoom:100,zoomVar:0,shift:0,rotOuter:0,flip:0,invert:0,angle:12,fade:0,scatter:0,shadow:0,gridShow:false,gridColor:'#141414',gridW:2,treat:'halftone',dot:12,pix:3,level:.5,lineW:12,drift:0,sway:0,pulse:0,speed:.6,aGain:1,aSmooth:.6,aBeat:false,aBeatThr:.6,a_drift:'none',m_drift:.5,a_sway:'mid',m_sway:.4,a_pulse:'bass',m_pulse:.6,a_zoom:'none',m_zoom:.3,a_shift:'none',m_shift:.4,a_rotOuter:'high',m_rotOuter:.3};
 const BANDS=[['none','Nada'],['bass','Graves'],['mid','Médios'],['high','Agudos'],['level','Nível']];
 const AT=[['drift','Deriva',100],['sway','Balanço',90],['pulse','Pulsar o zoom',60],['zoom','Zoom dentro das fatias',200],['shift','Desalinhar fatias',100],['rotOuter','Rodar fatias exteriores',180]];
 const PRESETS=[
@@ -123,11 +123,11 @@ const PRESETS=[
  ['Riso',{paper:'#f6e9df',ink:'#ff3d7f',gridColor:'#ff3d7f',treat:'halftone',dot:16,cols:6,rows:6,shift:30,invert:.3}],
  ['Limiar duro',{treat:'threshold',level:.45,mode:'voronoi',cols:4,rows:5,rotOuter:90,flip:.5,contrast:1.8}],
  ['Cross process',{colorMode:'image',cross:1,sat:1.3,treat:'mix',cols:5,rows:7,shift:20,zoomVar:40}],
- ['Colagem dada',{mode:'collage',cols:5,rows:5,jitter:.6,tear:.6,scatter:.5,shadow:.6,treat:'mix',zoom:115,zoomVar:40,invert:.2}],
+ ['Colagem dada',{mode:'collage',cols:5,rows:5,jitter:.6,fade:.4,scatter:.5,treat:'mix',zoom:115,zoomVar:40,invert:.2}],
  ['Subdivisão',{mode:'bsp',cols:4,rows:4,jitter:.8,treat:'mix',scatter:.3,gridShow:true,gridColor:'#f1eee7',gridW:8,zoomVar:50}],
- ['Tiras rasgadas',{mode:'strips',cols:1,rows:9,jitter:.8,angle:12,tear:.8,shift:25,treat:'halftone',dot:12,shadow:.4}],
+ ['Tiras cortadas',{mode:'strips',cols:1,rows:9,jitter:.8,angle:12,shift:25,treat:'halftone',dot:12,shadow:.4}],
  ['Estilhaços',{mode:'shards',cols:9,rows:4,jitter:.6,treat:'mix',invert:.3,zoom:120,rotOuter:25}],
- ['Fotomontagem',{mode:'collage',cols:6,rows:4,jitter:.4,colorMode:'image',cross:.5,scatter:.8,shadow:.5,treat:'mix',tear:.3,zoomVar:60}],
+ ['Fotomontagem',{mode:'collage',cols:6,rows:4,jitter:.4,colorMode:'image',cross:.5,scatter:.8,shadow:.5,treat:'mix',zoomVar:60}],
  ['Cor em pontos',{colorMode:'image',treat:'halftone',dot:14,mode:'voronoi',cols:6,rows:7,rotOuter:30,sat:1.4,cross:.4}]
 ];
 const MODES=[['rect','Retângulos'],['voronoi','Voronoi'],['bsp','Subdivisão'],['strips','Tiras'],['shards','Estilhaços'],['collage','Recortes']];
@@ -152,7 +152,7 @@ const C=[
  {t:'fatias',k:'rows',l:'Linhas',min:1,max:40,step:1},
  {t:'fatias',k:'jitter',l:'Irregularidade',min:0,max:1,step:.01,if:s=>s.mode!=='rect'},
  {t:'fatias',k:'angle',l:'Ângulo das tiras',min:-90,max:90,step:1,u:'°',if:s=>s.mode==='strips'},
- {t:'fatias',k:'tear',l:'Rasgar as bordas',min:0,max:1,step:.01,pct:1},
+ {t:'fatias',k:'fade',l:'Desvanecer as bordas',min:0,max:1,step:.01,pct:1},
  {t:'fatias',k:'scatter',l:'Trocar origens',min:0,max:1,step:.01,pct:1},
  {t:'fatias',k:'shadow',l:'Sombra de papel',min:0,max:1,step:.01,pct:1},
  {t:'fatias',k:'zoom',l:'Zoom dentro das fatias',min:25,max:300,step:1,u:'%'},
@@ -240,12 +240,10 @@ function getVar(cache,s,W,H,name,inv){const key=[W,H,imgId,s.scale,s.ox,s.oy,s.b
 function clip(poly,a,b){const nx=b[0]-a[0],ny=b[1]-a[1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,f=p=>(p[0]-mx)*nx+(p[1]-my)*ny,out=[];
  for(let i=0;i<poly.length;i++){const P=poly[i],Q=poly[(i+1)%poly.length],fp=f(P),fq=f(Q);if(fp<=0)out.push(P);if((fp<0&&fq>0)||(fp>0&&fq<0)){const t=fp/(fp-fq);out.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t])}}return out}
 
-function rough(poly,amp,seg,r){const out=[];for(let i=0;i<poly.length;i++){const P=poly[i],Q=poly[(i+1)%poly.length],dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy)||1,n=Math.max(1,Math.round(L/seg)),nx=-dy/L,ny=dx/L;
- for(let k=0;k<n;k++){const t=k/n,o=k?(r()-.5)*2*amp:0;out.push([P[0]+dx*t+nx*o,P[1]+dy*t+ny*o])}}return out}
 const cen=p=>{let x=0,y=0;for(const q of p){x+=q[0];y+=q[1]}return[x/p.length,y/p.length]};
 const hits=(p,W,H)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return x1>0&&y1>0&&x0<W&&y0<H};
 function parts(n,var_,r){const a=Array.from({length:n},()=>.35+r()*var_*1.8+(1-var_)*.65),t=a.reduce((x,y)=>x+y,0);let acc=0;return a.map(v=>{const o=[acc/t,(acc+v)/t];acc+=v;return o})}
-function cells(s,W,H,cache){const key=[s.mode,s.cols,s.rows,s.jitter,s.seed,s.angle,s.tear,W,H].join('|');if(cache.ck===key)return cache.cells;
+function cells(s,W,H,cache){const key=[s.mode,s.cols,s.rows,s.jitter,s.seed,s.angle,W,H].join('|');if(cache.ck===key)return cache.cells;
  const out=[],cw=W/s.cols,ch=H/s.rows,r=R(s.seed*31+5),J=s.jitter,push=p=>{if(p.length>2&&hits(p,W,H)){const[x,y]=cen(p);out.push({p,cx:x,cy:y})}};
  if(s.mode==='rect'){for(let j=0;j<s.rows;j++)for(let i=0;i<s.cols;i++){const x=i*cw,y=j*ch;push([[x,y],[x+cw,y],[x+cw,y+ch],[x,y+ch]])}}
  else if(s.mode==='voronoi'){const S=[];for(let j=0;j<s.rows;j++)for(let i=0;i<s.cols;i++)S.push([(i+.5+(r()-.5)*J)*cw,(j+.5+(r()-.5)*J)*ch]);
@@ -269,10 +267,24 @@ function cells(s,W,H,cache){const key=[s.mode,s.cols,s.rows,s.jitter,s.seed,s.an
    const x=W*(-.05+r()*1.1),y=H*(-.05+r()*1.1),a=(r()-.5)*2*(4+40*J)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),jj=.25*Math.min(w,h)*J;
    let p=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([px,py])=>{px+=(r()-.5)*jj;py+=(r()-.5)*jj;return[x+px*ca-py*sa,y+px*sa+py*ca]});
    if(r()<.12)p.splice((r()*4)|0,1);push(p)}}
- if(s.tear>0){const k=Math.min(W,H)/1080,rt=R(s.seed*97+11);for(const c of out)c.p=rough(c.p,s.tear*14*k,7*k,rt)}
  for(const c of out)c.rad=Math.max(...c.p.map(([x,y])=>Math.hypot(x-c.cx,y-c.cy)));
  cache.ck=key;cache.cells=out;return out}
 
+// soft-edged piece: draw the piece's content unclipped on a scratch canvas, then keep it through a blurred copy of its outline
+const FT=cv2(1,1),ftx=FT.getContext('2d'),FM=cv2(1,1),fmx=FM.getContext('2d');
+function feather(g,c,v,s,W,H,k1,ox,oy,ang,z,fl,qx,qy){const f=Math.max(1,s.fade*50*k1),pad=Math.ceil(f*1.5);
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of c.p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+ x0=Math.max(-pad,Math.floor(x0)-pad);y0=Math.max(-pad,Math.floor(y0)-pad);x1=Math.min(W+pad,Math.ceil(x1)+pad);y1=Math.min(H+pad,Math.ceil(y1)+pad);
+ const tw=x1-x0,th=y1-y0;if(tw<2||th<2)return;if(FT.width<tw||FT.height<th){FT.width=FM.width=Math.max(FT.width,tw);FT.height=FM.height=Math.max(FT.height,th)}
+ const t=ftx;t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-over';t.clearRect(0,0,tw,th);
+ t.setTransform(1,0,0,1,-x0,-y0);t.translate(c.cx+ox,c.cy+oy);t.rotate(ang*Math.PI/180);t.scale(z*fl,z);t.translate(-qx,-qy);
+ const h=(c.rad+pad+Math.hypot(ox,oy))/z+2,sx=Math.max(0,qx-h),sy=Math.max(0,qy-h),ex=Math.min(W,qx+h),ey=Math.min(H,qy+h);
+ if(ex>sx&&ey>sy)t.drawImage(v,sx,sy,ex-sx,ey-sy,sx,sy,ex-sx,ey-sy);
+ const m=fmx,OFF=100000;m.setTransform(1,0,0,1,0,0);m.clearRect(0,0,tw,th);m.setTransform(1,0,0,1,-x0-OFF,-y0);
+ m.shadowColor='#000';m.shadowBlur=f;m.shadowOffsetX=OFF;m.shadowOffsetY=0;m.fillStyle='#000';
+ m.beginPath();c.p.forEach(([x,y],k)=>k?m.lineTo(x,y):m.moveTo(x,y));m.closePath();m.fill();m.shadowColor='transparent';m.shadowBlur=0;m.shadowOffsetX=0;
+ t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='destination-in';t.drawImage(FM,0,0,tw,th,0,0,tw,th);t.globalCompositeOperation='source-over';
+ g.drawImage(FT,0,0,tw,th,x0,y0,tw,th)}
 const MIX=['halftone','bitmap','threshold','lines','original'];
 function render(g,s,W,H,t,cache){g.fillStyle=s.paper;g.fillRect(0,0,W,H);
  const cs=cells(s,W,H,cache),cw=W/s.cols,ch=H/s.rows,md=Math.hypot(W,H)/2,w=Math.PI*s.speed,T=6.2832;
@@ -283,6 +295,7 @@ function render(g,s,W,H,t,cache){g.fillStyle=s.paper;g.fillRect(0,0,W,H);
   if(t){ox+=Math.sin(t*w+q[6]*T)*s.drift/100*cw;oy+=Math.cos(t*w*.8+q[7]*T)*s.drift/100*ch;ang+=s.sway*Math.sin(t*w+q[8]*T);z*=1+s.pulse/100*Math.sin(t*w*1.3+q[9]*T)}
   z=Math.max(.05,z);const fl=q[10]<s.flip?-1:1;
   const qx=Math.min(W,Math.max(0,c.cx+(q[11]-.5)*s.scatter*W)),qy=Math.min(H,Math.max(0,c.cy+(q[12]-.5)*s.scatter*H));
+  if(s.fade>0){feather(g,c,v,s,W,H,k1,ox,oy,ang,z,fl,qx,qy);return}
   g.save();g.beginPath();c.p.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
   if(s.shadow>0){g.save();g.shadowColor=`rgba(0,0,0,${(.5*s.shadow).toFixed(3)})`;g.shadowBlur=18*k1*s.shadow;g.shadowOffsetX=g.shadowOffsetY=6*k1*s.shadow;g.fillStyle=s.paper;g.fill();g.restore()}
   g.clip();
@@ -442,7 +455,7 @@ function surprise(){const r=Math.random,pick=a=>a[(r()*a.length)|0],rn=(a,b,d=0)
  applyLook('Surpresa',{mode,cols:Math.min(40,cols),rows:Math.min(40,rows),jitter:rn(.2,1,2),angle:rn(-40,40),seed:rn(1,999),
   treat:pick(['mix','mix','halftone','bitmap','threshold','lines','original']),dot:rn(6,24),pix:rn(2,6),level:rn(.35,.65,2),lineW:rn(6,20),
   zoom:rn(80,170),zoomVar:rn(0,80),shift:may(.5,rn(5,40)),rotOuter:may(.35,rn(10,90)),flip:may(.4,rn(.1,.5,2)),invert:may(.5,rn(.1,.4,2)),
-  tear:may(.5,rn(.2,1,2)),scatter:may(.55,rn(.2,.9,2)),shadow:mode==='collage'?rn(.2,.8,2):may(.3,rn(.2,.6,2)),
+  fade:may(.3,rn(.2,.8,2)),scatter:may(.55,rn(.2,.9,2)),shadow:may(.25,rn(.2,.6,2)),
   gridShow:r()<.2,gridW:rn(2,10),paper:col[0],ink:col[1],gridColor:r()<.5?col[0]:col[1],
   colorMode:r()<.3?'image':'duo',cross:may(.3,rn(.3,1,2)),sat:rn(.9,1.5,2),contrast:rn(1.1,1.8,2)})}
 $('#surp').addEventListener('click',surprise);
